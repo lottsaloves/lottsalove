@@ -52,14 +52,6 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  #page-image{transition:none}
 }
 </style>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Lottsalove">
-  <meta property="og:description" content="Lotus with a Lot of Love.">
-  <meta property="og:url" content="https://lottsaloves.github.io/">
-  <meta property="og:image" content="https://lottsaloves.github.io/preview-fb.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="748">
-  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <main id="app"><div id="stage">
@@ -94,9 +86,9 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  concept.src=path('page 2 - concept.mp4');
  music.src=path('backsound.mp3');
  music.volume=0.7;
- const signatures=Array.from({length:12},(_,i)=>path(`page ${i+3} - signature ${i+1}.jpg`));
+ const signatures=Array.from({length:12},(_,i)=>path(`page ${i+3} - signature ${i+1}.png`));
  const rules=path('page 15 - rules.jpg'), join=path('page 16 - how to join.jpg');
- const guardians=[path('page 17 - lotus.jpg'),path('page 18 - love.jpg'),path('page 19 - dream.jpg')];
+ const guardians=[path('page 17 - lotus.png'),path('page 18 - love.png'),path('page 19 - dream.png')];
  let guardianIndex=0, imageToken=0, entered=false;
 
  function startMusic(){
