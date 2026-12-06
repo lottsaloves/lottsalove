@@ -96,6 +96,8 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  music.volume=0.7;
  opening.muted=true;
  concept.muted=true;
+ opening.setAttribute('muted','');
+ concept.setAttribute('muted','');
  function startMusic(){
    if(!music.paused)return;
    const attempt=music.play();
@@ -162,8 +164,11 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
    $('guardian-arrows').hidden=false;
  }
  $('entry').addEventListener('click',()=>{
-   if(opening.paused && !entered){
-     opening.muted=true;
+   // Start the single background track from the first tap; never use either video's audio.
+   startMusic();
+   opening.muted=true;
+   concept.muted=true;
+   if(!entered){
      opening.play().then(()=>setTimeout(showConcept,1200)).catch(showConcept);
    } else {
      showConcept();
