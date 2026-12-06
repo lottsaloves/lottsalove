@@ -161,13 +161,26 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
    showAsset(guardians[guardianIndex]);
    $('guardian-arrows').hidden=false;
  }
+ // Opening starts automatically. Browsers may block autoplay with sound,
+ // so fall back to muted autoplay; the first tap enables its original audio.
  $('entry').addEventListener('click',()=>{
-   if(opening.paused && !entered){
+   if(!entered && !opening.paused && opening.muted){
      opening.muted=false;
-     opening.play().then(()=>setTimeout(showConcept,1200)).catch(showConcept);
-   } else {
-     showConcept();
+     return;
    }
+   if(!entered && opening.paused){
+     opening.muted=false;
+     opening.play().catch(()=>{
+       opening.muted=true;
+       opening.play().catch(()=>{
+   opening.muted=true;
+   opening.play().catch(()=>{});
+ });
+     });
+   }
+ });
+ opening.addEventListener('ended',()=>{
+   if(!entered) showConcept();
  });
  $('nav-concept').addEventListener('click',showConcept);
  $('nav-signature').addEventListener('click',()=>showSignature(0));
@@ -186,7 +199,10 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  $('reg-arrows').querySelector('.next').addEventListener('click',()=>showRegulations(1));
  $('guardian-arrows').querySelector('.prev').addEventListener('click',()=>showGuardian(guardianIndex-1));
  $('guardian-arrows').querySelector('.next').addEventListener('click',()=>showGuardian(guardianIndex+1));
- opening.play().catch(()=>{});
+ opening.play().catch(()=>{
+   opening.muted=true;
+   opening.play().catch(()=>{});
+ });
 })();
 </script>
 </div></main>
