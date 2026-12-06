@@ -94,7 +94,7 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  concept.src=path('page 2 - concept.mp4');
  music.src=path('backsound.mp3');
  music.volume=0.7;
- opening.muted=false;
+ opening.muted=true;
  concept.muted=true;
  function startMusic(){
    if(!music.paused)return;
@@ -161,26 +161,13 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
    showAsset(guardians[guardianIndex]);
    $('guardian-arrows').hidden=false;
  }
- // Opening starts automatically. Browsers may block autoplay with sound,
- // so fall back to muted autoplay; the first tap enables its original audio.
  $('entry').addEventListener('click',()=>{
-   if(!entered && !opening.paused && opening.muted){
-     opening.muted=false;
-     return;
+   if(opening.paused && !entered){
+     opening.muted=true;
+     opening.play().then(()=>setTimeout(showConcept,1200)).catch(showConcept);
+   } else {
+     showConcept();
    }
-   if(!entered && opening.paused){
-     opening.muted=false;
-     opening.play().catch(()=>{
-       opening.muted=true;
-       opening.play().catch(()=>{
-   opening.muted=true;
-   opening.play().catch(()=>{});
- });
-     });
-   }
- });
- opening.addEventListener('ended',()=>{
-   if(!entered) showConcept();
  });
  $('nav-concept').addEventListener('click',showConcept);
  $('nav-signature').addEventListener('click',()=>showSignature(0));
@@ -199,10 +186,9 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  $('reg-arrows').querySelector('.next').addEventListener('click',()=>showRegulations(1));
  $('guardian-arrows').querySelector('.prev').addEventListener('click',()=>showGuardian(guardianIndex-1));
  $('guardian-arrows').querySelector('.next').addEventListener('click',()=>showGuardian(guardianIndex+1));
- opening.play().catch(()=>{
-   opening.muted=true;
-   opening.play().catch(()=>{});
- });
+ opening.muted=true;
+ opening.play().catch(()=>{});
+ startMusic();
 })();
 </script>
 </div></main>
