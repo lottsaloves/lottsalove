@@ -52,18 +52,18 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  #page-image{transition:none}
 }
 </style>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Lottsalove">
-  <meta property="og:description" content="Lotus with a Lot of Love.">
-  <meta property="og:url" content="https://lottsaloves.github.io/lottsalove-pond/">
-  <meta property="og:image" content="https://lottsaloves.github.io/lottsalove-pond/preview-fb.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="748">
-  <meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lottsalove">
+<meta property="og:description" content="Lotus with a Lot of Love.">
+<meta property="og:url" content="https://lottsaloves.github.io/lottsalove-pond/">
+<meta property="og:image" content="https://lottsaloves.github.io/lottsalove-pond/preview-fb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="748">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <main id="app"><div id="stage">
- <video id="opening" class="screen" playsinline muted autoplay preload="auto"></video>
+ <video id="opening" class="screen" playsinline autoplay preload="auto"></video>
  <button id="entry" aria-label="Masuk ke website"></button>
  <video id="concept-video" class="screen" playsinline preload="auto" hidden></video>
  <img id="page-image" class="screen" alt="" hidden>
@@ -160,7 +160,14 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
    showAsset(guardians[guardianIndex]);
    $('guardian-arrows').hidden=false;
  }
- $('entry').addEventListener('click',showConcept);
+ $('entry').addEventListener('click',()=>{
+   if(opening.paused && !entered){
+     opening.muted=false;
+     opening.play().then(()=>setTimeout(showConcept,1200)).catch(showConcept);
+   } else {
+     showConcept();
+   }
+ });
  $('nav-concept').addEventListener('click',showConcept);
  $('nav-signature').addEventListener('click',()=>showSignature(0));
  $('nav-regulations').addEventListener('click',()=>showRegulations(0));
