@@ -67,6 +67,7 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  <button id="entry" aria-label="Masuk ke website"></button>
  <video id="concept-video" class="screen" playsinline preload="auto" hidden></video>
  <img id="page-image" class="screen" alt="" hidden>
+ <audio id="music" loop preload="auto"></audio>
  <div id="sig-hotspots" hidden></div>
  <div id="reg-arrows" hidden>
   <button class="arrow prev" aria-label="Rules"></button>
@@ -82,7 +83,6 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
   <button id="nav-regulations" class="nav-hit" aria-label="Regulations"></button>
   <button id="nav-guardian" class="nav-hit" aria-label="Guardian"></button>
  </div>
- <audio id="music" loop preload="auto"></audio>
 </div></main>
 <script>
 (()=>{
@@ -94,18 +94,18 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  concept.src=path('page 2 - concept.mp4');
  music.src=path('backsound.mp3');
  music.volume=0.7;
+ opening.muted=false;
+ concept.muted=true;
+ function startMusic(){
+   if(!music.paused)return;
+   const attempt=music.play();
+   if(attempt && typeof attempt.catch==='function')attempt.catch(()=>{});
+ }
  const signatures=Array.from({length:12},(_,i)=>path(`page ${i+3} - signature ${i+1}.jpg`));
  const rules=path('page 15 - rules.jpg'), join=path('page 16 - how to join.jpg');
  const guardians=[path('page 17 - lotus.jpg'),path('page 18 - love.jpg'),path('page 19 - dream.jpg')];
  let guardianIndex=0, imageToken=0, entered=false;
 
- function startMusic(){
-   if(!music.paused) return;
-   const attempt=music.play();
-   if(attempt && typeof attempt.catch==='function') attempt.catch(()=>{});
- }
- document.addEventListener('pointerdown',startMusic,{once:true});
- document.addEventListener('keydown',startMusic,{once:true});
 
  function preparePage(){
    entered=true;
@@ -121,6 +121,7 @@ button:focus-visible{outline:2px solid #df8eb9;outline-offset:2px;border-radius:
  function showAsset(src){
    const token=++imageToken;
    concept.pause();concept.hidden=true;
+   startMusic();
    image.hidden=false;
    image.classList.add('changing');
    const reveal=()=>{
